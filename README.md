@@ -6,6 +6,12 @@ Una aplicación web moderna para buscar y gestionar recetas de cócteles y bebid
 
 Esta aplicación permite a los usuarios buscar recetas de cócteles por ingredientes y categorías, ver detalles completos de cada receta, y guardar sus favoritos. Utiliza la API pública de [TheCocktailDB](https://www.thecocktaildb.com/) para obtener información actualizada sobre miles de recetas de bebidas.
 
+## 🌐 Demo en Vivo
+
+🚀 **[Ver Aplicación en Vivo](https://thunderous-puffpuff-1722fb.netlify.app/)**
+
+Prueba la aplicación directamente en tu navegador sin necesidad de instalación.
+
 ## ✨ Características
 
 - 🔍 **Búsqueda avanzada**: Busca recetas por ingredientes y categorías
