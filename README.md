@@ -77,9 +77,14 @@ Prueba la aplicación directamente en tu navegador sin necesidad de instalación
 
 4. **Configura las variables de entorno (opcional para IA)**
    ```bash
-   # Crea un archivo .env en la raíz del proyecto
-   VITE_OPENROUTER_KEY=tu_api_key_de_openrouter
+   # Copia el archivo de ejemplo
+   cp .env.example .env
+   
+   # Edita el archivo .env y agrega tu API key real
+   # VITE_OPENROUTER_KEY=tu_api_key_real_aqui
    ```
+   
+   > ⚠️ **Importante**: Nunca subas tu archivo `.env` al repositorio. Ya está incluido en `.gitignore`.
 
 5. **Abre tu navegador**
    ```
