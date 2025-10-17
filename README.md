@@ -15,6 +15,7 @@ Prueba la aplicación directamente en tu navegador sin necesidad de instalación
 ## ✨ Características
 
 - 🔍 **Búsqueda avanzada**: Busca recetas por ingredientes y categorías
+- 🤖 **Generación con IA**: Crea recetas personalizadas usando inteligencia artificial
 - 📱 **Diseño responsivo**: Optimizado para dispositivos móviles y desktop
 - ⭐ **Sistema de favoritos**: Guarda tus recetas preferidas localmente
 - 🎨 **Interfaz moderna**: Diseño atractivo con Tailwind CSS
@@ -22,6 +23,7 @@ Prueba la aplicación directamente en tu navegador sin necesidad de instalación
 - 🔔 **Notificaciones**: Feedback visual para las acciones del usuario
 - 📦 **Gestión de estado**: Estado global con Zustand
 - 🛡️ **Validación de datos**: Esquemas seguros con Zod
+- ⚡ **Streaming en tiempo real**: Respuestas de IA mostradas en tiempo real
 
 ## 🛠️ Tecnologías Utilizadas
 
@@ -36,6 +38,10 @@ Prueba la aplicación directamente en tu navegador sin necesidad de instalación
 - **Zustand** - Gestión de estado global ligera
 - **Axios** - Cliente HTTP para peticiones a la API
 - **Zod** - Validación y parsing de esquemas
+
+### Inteligencia Artificial
+- **AI SDK** - Framework para integración de IA con streaming
+- **OpenRouter** - Proveedor de acceso a modelos de IA (Llama 3.3)
 
 ### UI/UX
 - **Headless UI** - Componentes accesibles sin estilos
@@ -69,7 +75,13 @@ Prueba la aplicación directamente en tu navegador sin necesidad de instalación
    npm run dev
    ```
 
-4. **Abre tu navegador**
+4. **Configura las variables de entorno (opcional para IA)**
+   ```bash
+   # Crea un archivo .env en la raíz del proyecto
+   VITE_OPENROUTER_KEY=tu_api_key_de_openrouter
+   ```
+
+5. **Abre tu navegador**
    ```
    http://localhost:5173
    ```
@@ -87,18 +99,24 @@ Prueba la aplicación directamente en tu navegador sin necesidad de instalación
 src/
 ├── components/          # Componentes reutilizables
 │   ├── DrinkCard.tsx   # Tarjeta de bebida
+│   ├── GenerateAI.tsx  # Página de generación con IA
 │   ├── Header.tsx      # Cabecera con navegación y búsqueda
 │   ├── Modal.tsx       # Modal para detalles de recetas
 │   └── Notification.tsx # Sistema de notificaciones
 ├── layouts/
 │   └── Layout.tsx      # Layout principal de la aplicación
+├── lib/                # Configuraciones y utilidades
+│   ├── ai.ts          # Configuración de OpenRouter
+│   └── axios.ts       # Configuración de Axios
 ├── router/
 │   └── router.tsx      # Configuración de rutas
 ├── schemas/
 │   └── recipes-schema.ts # Esquemas de validación con Zod
 ├── services/
-│   └── RecipeService.ts # Servicios para la API
+│   ├── AIService.ts    # Servicios para IA
+│   └── RecipeService.ts # Servicios para la API de recetas
 ├── stores/             # Gestión de estado con Zustand
+│   ├── aiSlice.ts      # Estado para funcionalidad de IA
 │   ├── favoritesSlice.ts
 │   ├── notificationSlice.ts
 │   ├── recipeSlice.ts
@@ -117,54 +135,101 @@ src/
 - Filtrado por categorías (Ordinary Drink, Cocktail, Shot, etc.)
 - Validación de formularios con feedback visual
 
-### Gestión de Favoritos
-- Agregar/quitar recetas de favoritos
-- Persistencia local de favoritos
-- Página dedicada para ver favoritos guardados
+### 🤖 Generación de Recetas con IA
+- Crea recetas personalizadas usando inteligencia artificial
+- Interfaz intuitiva en `/generate`
+- Streaming de respuestas en tiempo real
+- Powered by Llama 3.3 a través de OpenRouter
 
-### Detalles de Recetas
-- Modal con información completa de la receta
-- Lista de ingredientes con medidas
+### ⭐ Gestión de Favoritos
+- Añade recetas a favoritos con un clic
+- Almacenamiento local persistente
+- Gestión completa de la lista de favoritos
+
+### 📖 Detalles de Recetas
+- Modal con información completa
+- Ingredientes con medidas exactas
 - Instrucciones paso a paso
-- Imagen de la bebida
+- Imagen de alta calidad
 
 ## 🌐 API Utilizada
 
-La aplicación consume la API gratuita de [TheCocktailDB](https://www.thecocktaildb.com/api.php):
+El proyecto consume la API de [TheCocktailDB](https://www.thecocktaildb.com/api.php), que proporciona:
 
-- **Categorías**: `GET /api/json/v1/1/list.php?c=list`
-- **Búsqueda**: `GET /api/json/v1/1/filter.php?c={category}&i={ingredient}`
-- **Detalles**: `GET /api/json/v1/1/lookup.php?i={id}`
+- Base de datos completa de cócteles y bebidas
+- Búsqueda por ingredientes y categorías
+- Información detallada de cada receta
+- Imágenes de alta calidad
 
-## 🔧 Configuración de Desarrollo
+### Endpoints principales:
+```javascript
+// Obtener categorías
+GET /list.php?c=list
+
+// Buscar por ingrediente
+GET /filter.php?i={ingredient}
+
+// Buscar por categoría
+GET /filter.php?c={category}
+
+// Obtener detalles de receta
+GET /lookup.php?i={id}
+```
+
+## 🤖 Integración con IA
+
+El proyecto utiliza **OpenRouter** para acceder a modelos de IA avanzados:
+
+- **Modelo**: Meta Llama 3.3 8B Instruct (gratuito)
+- **Streaming**: Respuestas en tiempo real
+- **Framework**: AI SDK para manejo de streams
+- **Configuración**: Variable de entorno `VITE_OPENROUTER_KEY`
+
+### Configuración de IA:
+```javascript
+// Configuración en lib/ai.ts
+import { openrouter } from '@openrouter/ai-sdk-provider'
+
+export const ai = openrouter({
+  apiKey: import.meta.env.VITE_OPENROUTER_KEY
+})
+```
+
+## ⚙️ Configuraciones de Desarrollo
 
 ### ESLint
-El proyecto incluye configuración de ESLint con reglas específicas para React y TypeScript.
+El proyecto incluye configuración de ESLint para mantener la calidad del código:
+- Reglas específicas para React y TypeScript
+- Detección de hooks mal utilizados
+- Validación de imports y exports
 
 ### Tailwind CSS
-Configurado con la versión 4 usando el plugin de Vite para un desarrollo más rápido.
+Configuración personalizada con:
+- Paleta de colores optimizada
+- Breakpoints responsivos
+- Utilidades personalizadas
 
 ### TypeScript
-Configuración estricta con múltiples archivos de configuración:
-- `tsconfig.json` - Configuración base
-- `tsconfig.app.json` - Configuración para la aplicación
-- `tsconfig.node.json` - Configuración para Node.js
+- Configuración estricta para mayor seguridad
+- Tipos inferidos desde esquemas Zod
+- Intellisense completo en el IDE
 
 ## 📱 Características Responsivas
 
 - **Mobile First**: Diseño optimizado para móviles
-- **Grid Responsivo**: 
-  - 2 columnas en móvil
-  - 3 columnas en tablet (md)
-  - 4 columnas en desktop grande (2xl)
-- **Navegación adaptativa**: Header que se adapta al tamaño de pantalla
+- **Breakpoints**: sm, md, lg, xl, 2xl
+- **Navegación adaptativa**: Menú hamburguesa en móviles
+- **Grid responsivo**: Ajuste automático de columnas
+- **Imágenes optimizadas**: Lazy loading y tamaños adaptativos
 
 ## 🚀 Optimizaciones de Rendimiento
 
-- **Lazy Loading**: Carga diferida de componentes de página
-- **Code Splitting**: División automática del código
-- **Memoización**: Uso de `useMemo` para cálculos costosos
-- **Suspense**: Manejo de estados de carga
+- **Code Splitting**: Carga lazy de páginas
+- **Memoización**: Componentes optimizados con React.memo
+- **Gestión de estado eficiente**: Zustand con slices modulares
+- **Validación de datos**: Esquemas Zod para datos seguros
+- **Imágenes optimizadas**: Lazy loading automático
+- **Streaming de IA**: Respuestas progresivas para mejor UX
 
 ## 🤝 Contribución
 
